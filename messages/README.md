@@ -42,7 +42,7 @@ The filename has to be `welcome.json` and have the following schema.
 - `icon` is an **optional** field. It has to be a link to an `svg` file, that is hosted in this repo.
 - `period` is a **required** field. It is the period for which the message will be displayed in the application welcome area.
 
-> If multiple messages overlap during a specific period only the first message will be shown.
+> If multiple messages overlap during a specific period the app rotates between them.
 
 > For icons you can use [remixicon.com](https://remixicon.com). Download the svg file and then commit it in the main branch of this repo in this directory so that
 > the link would be something link `https://raw.githubusercontent.com/rotki/data/main/messages/arrow-left-up-line.svg` then put this link in the `icon` field in the welcome json.
@@ -74,7 +74,8 @@ The filename has to be `dashboard.json` and have the following schema.
 - `message` is a **required** field. It will appear in normal text body style
 - `message_highlight` is an **optional** field. It will appear in semi-bold after the messages and before the action
 - `action` is an **optional** field. If it exists it is required to have a `text` and a `url` property. Action will appear as a link, with text being the link text and url the link that will open when clicking it.
-- `period` is a **required** field. It is the period for which the message will be displayed in the application welcome area.
+- `period` is a **required** field. It is the period for which the message will be displayed in the dashboard.
+- `target` is an **optional** field. It limits who sees the message: `"free"` for users without premium, `"premium"` for premium users. If missing, everyone sees it. Use `"free"` for new subscriber promotions and leave it out for donation rounds. It is not supported in `welcome.json`, and the website ignores it.
 
 ## Converting ISO dates to epoch timestamps
 
