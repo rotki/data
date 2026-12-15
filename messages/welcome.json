@@ -1,17 +1,17 @@
 {
   "messages": [
     {
-        "header": "rotki premium is 20% off for new users",
-        "icon": "https://raw.githubusercontent.com/rotki/data/main/messages/bird.svg",
-        "text": "This discount code is valid until the end (UTC) of Sunday 06/12/2026. \nCode: ROTKICYBER26",
-        "action": {
-            "text": "Register and buy premium now",
-            "url": "https://rotki.com/products"
-        },
-        "period": {
-            "start": 1795478400,
-            "end": 1796601599
-        }
+      "header": "Enjoying rotki?",
+      "icon": "https://raw.githubusercontent.com/rotki/data/main/messages/donation.svg",
+      "text": "rotki is part of the Winter QF Round at Giveth",
+      "action": {
+        "text": "Support us here",
+        "url": "https://www.giveth.io/project/rotki?roundId=239"
+      },
+      "period": {
+        "start": 1797436800,
+        "end": 1799661540
+      }
     }
   ]
 }
