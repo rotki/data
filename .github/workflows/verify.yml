@@ -1,8 +1,15 @@
 name: verify
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, develop, bugfixes]
+  pull_request:
 
 permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 
 jobs:
   verify-files:
@@ -11,22 +18,36 @@ jobs:
     permissions:
       contents: read
     steps:
-    - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        fetch-depth: 2  # the merge commit and its parents, to list what a PR changes
     - name: Set up python
-      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
-        python-version: '3.13'
+        python-version: '3.14'
+        cache: pip
     - name: Install dependencies
       run: |
         python3 -m pip install --upgrade pip setuptools wheel
         pip3 install -r requirements.txt
-    - name: Store python cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
     - name: Verify changes
+      env:
+        EVENT_NAME: ${{ github.event_name }}
       run: |
-        pytest tests
+        # PRs skip the slow tests when nothing they read changed. Pushes run everything.
+        args=()
+        if [ "$EVENT_NAME" = "pull_request" ]; then
+          changed=$(git diff --no-renames --name-only HEAD^1 HEAD)
+          unchanged() { ! grep -qE "$1" <<< "$changed"; }
+          if unchanged '^(tests/|requirements\.txt$|\.github/workflows/)'; then
+            if unchanged '^airdrops/'; then
+              args+=(--ignore=tests/test_airdrops.py)
+            fi
+            if unchanged '^updates/(rpc_nodes/|info\.json$)'; then
+              args+=(--ignore=tests/test_nodes.py)
+            fi
+          fi
+        fi
+        echo "Skipped: ${args[*]:-nothing}"
+        pytest tests "${args[@]}"
