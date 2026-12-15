@@ -1,15 +1,14 @@
 [
   {
-    "message": "rotki premium is 20% off for new users until the end (UTC) of Sunday 06/12/2026. Code:",
-    "message_highlight": "ROTKICYBER26",
+    "message": "Enjoying rotki?",
+    "message_highlight": "Support us in the",
     "action": {
-        "text": "Register and buy premium now",
-        "url": "https://rotki.com/products"
+      "text": "Winter QF Round at Giveth",
+      "url": "https://www.giveth.io/project/rotki?roundId=239"
     },
     "period": {
-        "start": 1795478400,
-        "end": 1796601599
-    },
-    "target": "free"
+      "start": 1797436800,
+      "end": 1799661540
+    }
   }
 ]
