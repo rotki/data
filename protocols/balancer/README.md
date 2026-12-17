@@ -15,6 +15,10 @@ The generator lives in `tools/balancer_snapshot` in the rotki application reposi
 Pass the block from an existing snapshot to reproduce it. The generator produces the
 matching address index at the same time. Beets on Sonic has a separate live discovery path.
 
+The supplemental addresses in the generator's source manifest come from a
+cross-check of rotki's existing Balancer caches. Pool metadata and each gauge's
+LP token were checked on-chain at the recorded snapshot block.
+
 Base and Monad use the official Balancer exit app's network inventories as the
 baseline. These files record the baseline block separately from the snapshot
 block.
