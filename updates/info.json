@@ -13,7 +13,7 @@
   "contracts": { "latest": 0 },
   "global_addressbook": { "latest": 0 },
   "accounting_rules": {
-    "latest": 12,
+    "latest": 13,
     "limits": {
       "4": { "min_version": "1.35.0" },
       "5": { "min_version": "1.38.0" },
@@ -21,7 +21,8 @@
       "9": { "min_version": "1.42.0" },
       "10": { "min_version": "1.42.1" },
       "11": { "min_version": "1.43.0" },
-      "12": { "min_version": "1.44.0" }
+      "12": { "min_version": "1.44.0" },
+      "13": { "min_version": "1.45.0" }
     }
   },
   "location_asset_mappings": {
